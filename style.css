@@ -1,0 +1,328 @@
+/* ============================================================
+   CSS RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #fafafa;
+  display: flex;
+  min-height: 100vh;
+  color: #262626;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 70px;                          /* Default collapsed width */
+  background-color: #ffffff;
+  border-right: 1px solid #dbdbdb;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 8px 0 16px;
+
+  overflow: hidden;
+  z-index: 100;
+
+  transition: width 0.3s ease;          /* Smooth 0.3s expand */
+}
+
+/* Expanded state on hover */
+.sidebar:hover {
+  width: 240px;
+}
+
+/* ============================================================
+   BRAND / LOGO
+   ============================================================ */
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px 20px 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  min-height: 64px;
+  cursor: default;
+}
+
+.brand-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  color: #262626;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.brand-name {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #262626;
+
+  opacity: 0;
+  transform: translateX(-10px);
+  transition:
+    opacity 0.25s ease 0.05s,
+    transform 0.25s ease 0.05s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.sidebar:hover .brand-name {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ============================================================
+   NAVIGATION LIST
+   ============================================================ */
+.nav-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 8px;
+  overflow: hidden;
+}
+
+/* ============================================================
+   NAV LINK  (shared by both list items + footer More)
+   ============================================================ */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #262626;
+  white-space: nowrap;
+  overflow: hidden;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.nav-link:hover {
+  background-color: #f0f0f0;
+}
+
+.nav-link:active {
+  transform: scale(0.97);
+}
+
+/* Active / selected item — bold icon */
+.nav-link.active .icon-wrap svg {
+  stroke-width: 2.4;
+}
+
+/* ============================================================
+   ICON WRAP
+   ============================================================ */
+.icon-wrap {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #262626;
+
+  transition: transform 0.2s ease;
+}
+
+.nav-link:hover .icon-wrap {
+  transform: scale(1.1);
+}
+
+.icon-wrap svg {
+  width: 26px;
+  height: 26px;
+  stroke: #262626;
+  fill: none;
+  transition: stroke-width 0.2s ease;
+}
+
+/* ============================================================
+   NAV LABEL (text that appears on hover)
+   ============================================================ */
+.nav-label {
+  font-size: 16px;
+  font-weight: 400;
+  color: #262626;
+
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity 0.25s ease 0.05s,
+    transform 0.25s ease 0.05s;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sidebar:hover .nav-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Active item — bold label */
+.nav-link.active .nav-label {
+  font-weight: 600;
+}
+
+/* ============================================================
+   SIDEBAR FOOTER  (More button pinned to bottom)
+   ============================================================ */
+.sidebar-footer {
+  padding: 0 8px;
+  margin-top: 8px;
+  border-top: 1px solid #dbdbdb;
+  padding-top: 8px;
+  overflow: hidden;
+}
+
+/* ============================================================
+   MAIN CONTENT AREA (placeholder)
+   ============================================================ */
+.main-content {
+  margin-left: 70px;          /* Same as sidebar collapsed width */
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: margin-left 0.3s ease;
+}
+
+.feed-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: #c7c7c7;
+}
+
+.feed-logo {
+  width: 64px;
+  height: 64px;
+  stroke: #c7c7c7;
+}
+
+.feed-placeholder p {
+  font-size: 16px;
+  font-weight: 400;
+  color: #c7c7c7;
+  letter-spacing: 0.3px;
+}
+
+/* ============================================================
+   RESPONSIVE — Mobile bottom bar
+   ============================================================ */
+@media (max-width: 768px) {
+
+  .sidebar {
+    width: 100%;
+    height: 56px;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    flex-direction: row;
+    align-items: center;
+    border-right: none;
+    border-top: 1px solid #dbdbdb;
+    padding: 0 8px;
+    overflow: visible;
+  }
+
+  /* Don't expand on mobile */
+  .sidebar:hover {
+    width: 100%;
+  }
+
+  .sidebar-brand,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+    flex: 1;
+  }
+
+  .nav-item {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .nav-link {
+    flex-direction: column;
+    gap: 0;
+    padding: 8px;
+    border-radius: 0;
+    justify-content: center;
+  }
+
+  .nav-link:hover {
+    background-color: transparent;
+  }
+
+  /* Hide labels on mobile */
+  .nav-label,
+  .sidebar:hover .nav-label {
+    display: none;
+    opacity: 0;
+  }
+
+  .icon-wrap {
+    width: 24px;
+    height: 24px;
+  }
+
+  .icon-wrap svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .main-content {
+    margin-left: 0;
+    margin-bottom: 56px;
+  }
+}
